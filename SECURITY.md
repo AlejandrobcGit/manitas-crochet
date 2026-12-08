@@ -1,5 +1,28 @@
 # Política de seguridad
 
+## Revisión de dependencias (2026-12-08)
+
+Revisión provocada por el fallo de la ejecución semanal del workflow `security.yml`.
+
+### Frontend
+
+`npm audit` detectó 4 vulnerabilidades (1 crítica, 1 alta, 1 moderada, 1 baja),
+corregidas con `npm audit fix` sin cambios de versión mayor:
+
+| Paquete | Severidad | Motivo |
+| --- | --- | --- |
+| cross-spawn | Crítica | Inyección de comandos/argumentos en Windows (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f). Dependencia de herramientas de desarrollo. |
+| react-router / react-router-dom | Alta | XSS, open redirect, ReDoS, prototype pollution y bypass de CSRF (GHSA-2rq8-3rm6-2w8f, GHSA-qhgm-jj2j-75wj, GHSA-mjj8-rxh9-q8f5, GHSA-7m2v-44vx-v55w, GHSA-x8j4-g9rr-8j87, GHSA-8wpx-2pj4-ggvx). Se eliminó además la copia anidada de `react-router` dentro de `react-router-dom`. |
+| minimatch | Baja/Moderada | Bypass de la caché del matcher (GHSA-3924-r96c-gp9w). Dependencia de herramientas de desarrollo. |
+
+Verificación: `npm audit` devuelve **0 vulnerabilidades** y `npm run build` compila sin errores.
+
+### Backend
+
+OSV-Scanner detectó una nueva vulnerabilidad en `spring-web` 6.2.19
+(CVE-2026-59281 / GHSA-549f-4rpc-3rw9). Se acepta como riesgo; ver
+[Riesgo aceptado: Spring Framework 6.2.19](#riesgo-aceptado-spring-framework-6219).
+
 ## Revisión de dependencias (2026-11-21)
 
 Se auditaron las dependencias con `npm audit` (frontend) y con la base de datos
@@ -65,20 +88,28 @@ y `Jwts.SIG.HS256`, manteniendo la compatibilidad con los tokens ya emitidos.
 
 ### Riesgo aceptado: Spring Framework 6.2.19
 
-`spring-webmvc` 6.2.19 está afectado por:
+| CVE | Módulo | Descripción | Aceptado hasta |
+| --- | --- | --- | --- |
+| CVE-2026-47890 (GHSA-j9f9-w8pj-32f8) | spring-webmvc | Corrupción de stream en Server-Sent Events con fragments. | 2027-06-30 |
+| CVE-2026-47884 (GHSA-pc63-qcmh-9cmg) | spring-webmvc | SSRF/RCE en `XsltView` con mapeo `/**` y vista sin nombre explícito. | 2027-06-30 |
+| CVE-2026-59281 (GHSA-549f-4rpc-3rw9) | spring-web | XSS al renderizar errores de validación con `EscapedErrors` (`getFieldErrors()` / `getFieldError()`). | 2027-03-31 |
 
-- **CVE-2026-47890** — corrupción de stream en Server-Sent Events con fragments.
-- **CVE-2026-47884** — SSRF/RCE en `XsltView` con mapeo `/**` y vista sin nombre explícito.
+La rama 6.2.x solo recibe parches con soporte Enterprise de Spring; la corrección
+open source está en Spring Framework 7.0.9+ (Spring Boot 4.x).
 
-No existe parche en la rama 6.2.x; la corrección está en Spring Framework 7.0.9+
-(Spring Boot 4.x).
+**Justificación:** el backend es una API REST que devuelve JSON y se consume desde
+React con `fetch`. No usa `SseEmitter`/SSE, `XsltView`, mapeos `/**` que rendericen
+vistas por nombre, ni plantillas del lado servidor (Thymeleaf/JSP) que muestren
+errores de validación como HTML. Las condiciones de explotación no se cumplen, por lo
+que el riesgo residual se considera bajo.
 
-**Justificación:** la aplicación no usa `SseEmitter`/SSE ni `XsltView`, y no hay un
-mapeo `/**` que renderice vistas por nombre. Las condiciones de explotación no se
-cumplen, por lo que el riesgo residual se considera bajo.
+**Excepciones en CI:** las tres CVEs están declaradas en `backend/osv-scanner.toml`
+con fecha de caducidad (`ignoreUntil`). Al vencer, OSV-Scanner volverá a hacer fallar
+el workflow y obligará a revisarlas. Las alertas equivalentes de Dependabot se han
+descartado como *"Vulnerable code is not actually used"*.
 
 **Seguimiento:** revisar en cada actualización de Spring Boot 3.5.x y planificar la
-migración a Spring Boot 4.x.
+migración a Spring Boot 4.x antes del 2027-03-31.
 
 ### Deuda técnica pendiente (sin CVE conocida)
 

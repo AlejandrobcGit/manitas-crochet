@@ -10,9 +10,12 @@ set REGION=europe-southwest1
 set REPOSITORY=backend
 set IMAGE=backend
 set VERSION=latest
+set KEEP=3
+
+set IMAGE_PATH=%REGION%-docker.pkg.dev/%PROJECT_ID%/%REPOSITORY%/%IMAGE%
 
 echo.
-echo [1/4] Construyendo imagen...
+echo [1/5] Construyendo imagen...
 docker build -t %IMAGE%:%VERSION% .
 
 if errorlevel 1 (
@@ -22,8 +25,8 @@ if errorlevel 1 (
 )
 
 echo.
-echo [2/4] Etiquetando imagen...
-docker tag %IMAGE%:%VERSION% %REGION%-docker.pkg.dev/%PROJECT_ID%/%REPOSITORY%/%IMAGE%:%VERSION%
+echo [2/5] Etiquetando imagen...
+docker tag %IMAGE%:%VERSION% %IMAGE_PATH%:%VERSION%
 
 if errorlevel 1 (
     echo ERROR etiquetando la imagen
@@ -32,8 +35,8 @@ if errorlevel 1 (
 )
 
 echo.
-echo [3/4] Subiendo a Artifact Registry...
-docker push %REGION%-docker.pkg.dev/%PROJECT_ID%/%REPOSITORY%/%IMAGE%:%VERSION%
+echo [3/5] Subiendo a Artifact Registry...
+docker push %IMAGE_PATH%:%VERSION%
 
 if errorlevel 1 (
     echo ERROR subiendo la imagen
@@ -42,9 +45,9 @@ if errorlevel 1 (
 )
 
 echo.
-echo [4/4] Desplegando Cloud Run...
+echo [4/5] Desplegando Cloud Run...
 gcloud run deploy backend ^
---image=%REGION%-docker.pkg.dev/%PROJECT_ID%/%REPOSITORY%/%IMAGE%:%VERSION% ^
+--image=%IMAGE_PATH%:%VERSION% ^
 --region=%REGION% ^
 --platform=managed ^
 --allow-unauthenticated ^
@@ -62,8 +65,15 @@ if errorlevel 1 (
 )
 
 echo.
+echo [5/5] Limpiando imagenes antiguas (se conservan las ultimas %KEEP%)...
+for /f "skip=%KEEP% delims=" %%D in ('gcloud artifacts docker images list %IMAGE_PATH% --sort-by=~CREATE_TIME --format="value(version)"') do (
+    echo Borrando %%D
+    gcloud artifacts docker images delete "%IMAGE_PATH%@%%D" --delete-tags --quiet
+)
+
+echo.
 echo ======================================
 echo DESPLIEGUE COMPLETADO
 echo ======================================
 
-pause
+pause 	
