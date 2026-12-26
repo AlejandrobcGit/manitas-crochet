@@ -85,7 +85,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(ImageProcessingException.class)
     public ResponseEntity<ApiError> handleImageProcessing(ImageProcessingException ex) {
-        return build(HttpStatus.UNPROCESSABLE_ENTITY, "IMAGE_PROCESSING_ERROR", ex.getMessage());
+        return build(HttpStatus.UNPROCESSABLE_CONTENT, "IMAGE_PROCESSING_ERROR", ex.getMessage());
     }
 
     @ExceptionHandler(ImageUploadException.class)
@@ -96,7 +96,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ResponseEntity<ApiError> handleMaxUploadSize(MaxUploadSizeExceededException ex) {
-        return build(HttpStatus.PAYLOAD_TOO_LARGE, "FILE_TOO_LARGE", "El archivo supera el tamaño máximo permitido");
+        return build(HttpStatus.CONTENT_TOO_LARGE, "FILE_TOO_LARGE", "El archivo supera el tamaño máximo permitido");
     }
 
     @ExceptionHandler(ImageDeleteException.class)
@@ -180,13 +180,13 @@ public class GlobalExceptionHandler {
             fieldErrors.put(fe.getField(), fe.getDefaultMessage());
         }
         ApiError error = ApiError.builder()
-                .status(HttpStatus.UNPROCESSABLE_ENTITY.value())
+                .status(HttpStatus.UNPROCESSABLE_CONTENT.value())
                 .error("VALIDATION_ERROR")
                 .mensaje("Hay errores de validación en los datos enviados.")
                 .timestamp(LocalDateTime.now().toString())
                 .fieldErrors(fieldErrors)
                 .build();
-        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(error);
+        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_CONTENT).body(error);
     }
 
     // error de Formularios multipart
@@ -200,14 +200,14 @@ public class GlobalExceptionHandler {
         });
 
         ApiError error = ApiError.builder()
-                .status(HttpStatus.UNPROCESSABLE_ENTITY.value())
+                .status(HttpStatus.UNPROCESSABLE_CONTENT.value())
                 .error("VALIDATION_ERROR")
                 .mensaje("Hay errores de validación en los datos enviados.")
                 .timestamp(LocalDateTime.now().toString())
                 .fieldErrors(fieldErrors)
                 .build();
 
-        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(error);
+        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_CONTENT).body(error);
     }
 
     // JSON mal formado (sintaxis inválida, comas sobrantes, tipos incompatibles,
