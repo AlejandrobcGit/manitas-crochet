@@ -10,6 +10,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
 import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.JwtParser;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.MalformedJwtException;
 import io.jsonwebtoken.UnsupportedJwtException;
@@ -30,6 +31,14 @@ public class JwtUtils {
 
     private SecretKey getSigningKey() {
         return Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
+    }
+
+    // Parser sin descompresión (mitigación CVE-2026-142242)
+    private JwtParser parser() {
+        return Jwts.parser()
+                .zip().clear().and()
+                .verifyWith(getSigningKey())
+                .build();
     }
 
     // ACCESS TOKEN desde Authentication
@@ -89,9 +98,7 @@ public class JwtUtils {
     // Extraer email del JWT
     public String getEmailFromJwtToken(String token) {
 
-        return Jwts.parser()
-                .verifyWith(getSigningKey())
-                .build()
+        return parser()
                 .parseSignedClaims(token)
                 .getPayload()
                 .getSubject();
@@ -102,10 +109,7 @@ public class JwtUtils {
 
         try {
 
-            Jwts.parser()
-                    .verifyWith(getSigningKey())
-                    .build()
-                    .parseSignedClaims(authToken);
+            parser().parseSignedClaims(authToken);
 
             return true;
 
