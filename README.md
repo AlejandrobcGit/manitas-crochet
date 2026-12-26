@@ -1,14 +1,16 @@
 # 🧶 Manitas Crochet
 
 ![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5.16-6DB33F?logo=springboot&logoColor=white)
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.2.1-6DB33F?logo=springboot&logoColor=white)
+![React](https://img.shields.io/badge/React-19.2.7-61DAFB?logo=react&logoColor=black)
 ![MongoDB](https://img.shields.io/badge/MongoDB-NoSQL-47A248?logo=mongodb&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-24.0-2496ED?logo=docker&logoColor=white)
 ![Estado](https://img.shields.io/badge/Estado-Versi%C3%B3n%204-brightgreen)
 ![Licencia](https://img.shields.io/badge/Licencia-MIT-blue)
 
 Manitas Crochet es una aplicación full stack para publicar y gestionar un catálogo digital de figuras de crochet y amigurumis. La versión 4 incorpora un catálogo paginado con filtros combinables y ordenación sincronizados con la URL, mejoras de rendimiento en MongoDB y mantiene el dashboard de estadísticas, el almacenamiento de imágenes en ImageKit, la contenedorización con Docker y la monitorización con Actuator/Prometheus.
+
+🌐 **Aplicación desplegada:** [arribacrochet.es](https://arribacrochet.es)
 
 ## ✨ Funcionalidades
 
@@ -78,8 +80,8 @@ React / Vite
 
 ## 🛠️ Tecnologías principales
 
-- Backend: Java 21, Spring Boot 3.5.16, Spring Web, Spring Security, Spring Data MongoDB, Validation, JWT, Java Mail, ImageKit SDK, Caffeine, Actuator/Prometheus y Maven.
-- Frontend: React 19, Vite 8, React Router 7, React Icons, Fetch API y CSS personalizado.
+- Backend: Java 21, Spring Boot 4.2.1, Spring Web MVC, Spring Security, Spring Data MongoDB, Validation, JWT 0.13.0, Spring Mail, Spring Dotenv 5.1.0, ImageKit SDK 3.0.0, Caffeine (versión gestionada por Spring Boot), Actuator/Prometheus y Maven.
+- Frontend: React `^19.2.7`, React DOM `^19.2.7`, Vite `~8.3.7`, React Router DOM `^7.18.1`, React Icons `^5.7.0`, Fetch API y CSS personalizado.
 - Base de datos: MongoDB.
 - Almacenamiento de imágenes: ImageKit (nube).
 - Infraestructura: Docker, Docker Compose, Nginx.

@@ -25,17 +25,17 @@ Este módulo contiene la API REST de Manitas Crochet, desarrollada con Spring Bo
 ## 🛠️ Tecnologías
 
 - Java 21
-- Spring Boot 3.5.16
+- Spring Boot 4.2.1
 - Spring Web
 - Spring Security
 - Spring Data MongoDB
 - Spring Validation
-- JJWT 0.11.5
+- JJWT 0.13.0
 - Spring Mail
-- Spring Dotenv
+- Spring Dotenv 5.1.0 (`springboot4-dotenv`)
 - Spring Actuator + Micrometer (Prometheus)
 - ImageKit SDK 3.0.0
-- Caffeine 3.1.8
+- Caffeine (versión gestionada por Spring Boot)
 - WebP ImageIO 0.1.6
 - Lombok
 - Maven

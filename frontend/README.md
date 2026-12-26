@@ -4,10 +4,12 @@ Este directorio contiene la interfaz web de Manitas Crochet, desarrollada con Re
 
 ## 🚀 Tecnologías
 
-- React 19
-- Vite 8
-- React Router 7
-- React Icons
+- React `^19.2.7` y React DOM `^19.2.7`
+- Vite `~8.3.7`
+- React Router DOM `^7.18.1`
+- React Icons `^5.7.0`
+- Plugin de React para Vite `^6.1.2`
+- ESLint `^10.6.0` con `eslint-plugin-react-hooks` `^7.1.1` y `eslint-plugin-react-refresh` `^0.5.3`
 - CSS personalizado (sin framework de UI)
 - Fetch nativo para consumir la API REST del backend
 
