@@ -1,7 +1,15 @@
 @echo off
 cd /d "%~dp0"
 
-echo === Instalando/compilando build ===
+echo === Instalando dependencias ===
+call npm ci
+if %errorlevel% neq 0 (
+    echo [ERROR] Instalacion fallida, abortando deploy.
+    pause
+    exit /b %errorlevel%
+)
+
+echo === Compilando build ===
 call npm run build
 if %errorlevel% neq 0 (
     echo [ERROR] Build fallido, abortando deploy.
